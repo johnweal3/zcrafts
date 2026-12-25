@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZCrafts | Leather wallets and accessories</title>
+<meta name="claude:search" content="Showcase website for ZCrafts, a leather wallet and accessories brand. Visitors browse, search, filter and sort a product catalogue with photos and prices, open a product, share it and ask about it. Dark leather look built around an embossed Z logo. Product catalogue, brand site, lookbook.">
+<meta name="description" content="Browse ZCrafts wallets, card holders, belts and leather accessories. See photos, prices and availability, and message us about any piece.">
+<meta name="theme-color" content="#0f0b09">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZCrafts">
+<meta property="og:title" content="ZCrafts | Leather wallets and accessories">
+<meta property="og:description" content="Crafted with character. Designed to last.">
+<!-- After publishing, replace YOUR-SITE so WhatsApp and Facebook show the picture. See the setup guide. -->
+<meta property="og:url" content="https://YOUR-SITE.pages.dev/">
+<meta property="og:image" content="https://YOUR-SITE.pages.dev/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/alike-angular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#collection">Skip to the collection</a>
+
+<div class="preview" id="preview" hidden>
+  <p>Preview with sample products. <a href="studio.html">Try the admin dashboard</a></p>
+</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="ZCrafts, back to top">
+    <img src="assets/img/logo-small.webp" width="40" height="40" alt=""><span>ZCRAFTS</span>
+  </a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"><span class="sr">Menu</span></button>
+  <nav id="nav" aria-label="Main">
+    <a href="#collection">Collection</a>
+    <a href="#craft">Our craft</a>
+    <a href="#contact">Contact</a>
+    <a class="ig" data-link="instagram" hidden>Instagram</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="wordmark">
+    <div class="disc" id="disc">
+      <img src="assets/img/logo.webp" width="766" height="766" alt="The ZCrafts logo: an angular Z pressed into brown leather" fetchpriority="high">
+      <canvas id="lamp" aria-hidden="true"></canvas>
+    </div>
+    <h1 id="wordmark">ZCRAFTS</h1>
+    <div class="pitch">
+      <p class="tagline" data-text="tagline">Crafted with character. Designed to last.</p>
+      <p class="intro" data-text="intro">Wallets and leather accessories, made for the things you carry every day.</p>
+      <a class="btn" href="#collection">Explore collection</a>
+    </div>
+  </section>
+
+  <section class="featured" id="featured" aria-labelledby="featured-h" hidden>
+    <div class="head">
+      <h2 id="featured-h">Featured pieces</h2>
+      <a href="#collection">See everything</a>
+    </div>
+    <div class="spread" id="spread"></div>
+  </section>
+
+  <section class="catalogue" id="collection" aria-labelledby="collection-h">
+    <div class="head">
+      <h2 id="collection-h">The collection</h2>
+      <p class="count" id="count" role="status"></p>
+    </div>
+    <div class="tools" id="tools">
+      <label class="find"><span class="sr">Search products</span><span id="find-icon"></span>
+        <input type="search" id="q" placeholder="Search by name or type" autocomplete="off" enterkeyhint="search"></label>
+      <div class="chips" id="chips" role="group" aria-label="Category"></div>
+      <label class="sort"><span>Sort</span>
+        <select id="sort">
+          <option value="new">Newest first</option>
+          <option value="low">Price, low to high</option>
+          <option value="high">Price, high to low</option>
+          <option value="name">Name, A to Z</option>
+        </select></label>
+    </div>
+    <p class="stale" id="stale" role="status" hidden>These are the last saved products and prices. We could not reach the shop for newer ones. <button id="again">Try again</button></p>
+    <div class="grid" id="grid" aria-busy="true"></div>
+    <div class="more"><button class="btn quiet" id="more" hidden>Show more</button></div>
+  </section>
+
+  <section class="craft" id="craft" aria-labelledby="craft-h">
+    <div class="macro"><img src="assets/img/story.jpg" width="1000" height="1250" loading="lazy" alt="Close view of a line of pale stitching along a brown leather edge"></div>
+    <div class="words">
+      <h2 id="craft-h">Made for the hand that carries it</h2>
+      <div id="story" data-text="story"><p>A wallet is handled more than almost anything else you own. So we care about the parts your hands notice first: the fold, the edge, the line of stitching.</p><p>ZCrafts makes pieces with a clear shape and nothing extra on them. We want them to look right on the first day, and better once they have picked up some character of their own.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="end" id="contact">
+  <div class="slab">
+    <div class="ask">
+      <h2>Ask about a piece</h2>
+      <p>Tell us which one you like and we will answer about colours, availability and how to get it.</p>
+      <div class="ways" id="ways"></div>
+    </div>
+  </div>
+  <div class="foot">
+    <a class="brand" href="#top"><img src="assets/img/logo-small.webp" width="52" height="52" alt="" loading="lazy"><span>ZCRAFTS</span></a>
+    <ul class="links" id="links"></ul>
+    <p>&copy; <span id="year">2026</span> ZCrafts. All rights reserved.</p>
+  </div>
+</footer>
+
+<a class="wa" id="wa" hidden></a>
+
+<dialog class="piece" id="piece" aria-labelledby="piece-name"></dialog>
+
+<noscript><p class="nojs">This catalogue needs JavaScript to show products.</p></noscript>
+<script src="config.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

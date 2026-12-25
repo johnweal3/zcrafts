@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZCrafts admin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0b09">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<div class="app" id="app" hidden>
+  <header class="bar">
+    <a class="brand" href="index.html" target="_blank" rel="noopener"><img src="assets/img/logo-small.webp" width="40" height="40" alt=""><span>View website</span></a>
+    <div class="tabs" role="tablist" aria-label="Dashboard">
+      <button role="tab" id="tab-products" aria-controls="products" aria-selected="true">Products</button>
+      <button role="tab" id="tab-details" aria-controls="details" aria-selected="false" tabindex="-1">Store details</button>
+    </div>
+    <button class="plain" id="signout">Sign out</button>
+  </header>
+
+  <main>
+    <section id="products" role="tabpanel" aria-labelledby="tab-products">
+      <div class="stats" id="stats" role="group" aria-label="Overview. Choose one to filter the list."></div>
+      <div class="tools">
+        <label class="find"><span class="sr">Search products</span><span id="find-icon"></span><input type="search" id="q" placeholder="Search products" autocomplete="off"></label>
+        <button class="btn" id="add"></button>
+      </div>
+      <div id="rows" class="rows"></div>
+    </section>
+
+    <section id="details" role="tabpanel" aria-labelledby="tab-details" hidden>
+      <form id="details-form" class="form" novalidate>
+        <fieldset>
+          <legend>Contact</legend>
+          <p class="hint">Anything you leave empty stays hidden on the website.</p>
+          <div class="two">
+            <label>WhatsApp number<input name="whatsapp" inputmode="tel" placeholder="20 100 123 4567" autocomplete="off"><small>Start with the country code (20 for Egypt), without the first 0.</small></label>
+            <label>Phone number to show<input name="phone" inputmode="tel" autocomplete="off"></label>
+            <label>Email<input name="email" inputmode="email" autocomplete="off"></label>
+            <label>Address or area<input name="location" autocomplete="off"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Social media</legend>
+          <div class="two">
+            <label>Instagram<input name="instagram" placeholder="Name or link" autocomplete="off" autocapitalize="none"></label>
+            <label>Facebook<input name="facebook" placeholder="Name or link" autocomplete="off" autocapitalize="none"></label>
+            <label>TikTok<input name="tiktok" placeholder="Name or link" autocomplete="off" autocapitalize="none"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Website text</legend>
+          <label class="short">Currency shown before prices<input name="currency" maxlength="6" autocomplete="off"></label>
+          <label>Tagline<input name="tagline" maxlength="120" dir="auto"></label>
+          <label>Short introduction<textarea name="intro" rows="2" maxlength="300" dir="auto"></textarea></label>
+          <label>Brand story<textarea name="story" rows="8" maxlength="3000" dir="auto"></textarea><small>Leave an empty line between paragraphs.</small></label>
+        </fieldset>
+        <p class="problem" id="details-problem" role="alert"></p>
+        <div class="save"><button class="btn">Save details</button></div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- Sign in -->
+<dialog class="login" id="login" aria-labelledby="login-h">
+  <form id="login-form">
+    <img src="assets/img/logo.webp" width="132" height="132" alt="">
+    <h1 id="login-h">ZCrafts admin</h1>
+    <p id="login-note" class="hint"></p>
+    <input type="text" name="username" value="ZCrafts admin" autocomplete="username" hidden>
+    <label>Password<input type="password" id="password" autocomplete="current-password" required></label>
+    <p class="problem" id="login-problem" role="alert"></p>
+    <button class="btn">Sign in</button>
+  </form>
+</dialog>
+
+<!-- Add or edit a product -->
+<dialog class="editor" id="editor" aria-labelledby="editor-h">
+  <form id="product-form" class="form" novalidate>
+    <header><h2 id="editor-h"></h2><button type="button" class="x" data-do="cancel" aria-label="Close"></button></header>
+    <div class="body">
+      <div class="photos">
+        <span class="lbl">Photos</span>
+        <div class="shelf" id="shelf"></div>
+        <input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        <p class="hint">Up to 6. The first one is the cover. Upright photos (4:5) fit best.</p>
+        <details><summary>Add a photo by link</summary><div class="bylink"><input id="link" inputmode="url" placeholder="https://" aria-label="Photo link" autocomplete="off"><button type="button" class="plain" data-do="link">Add</button></div></details>
+      </div>
+      <div class="fields">
+        <label>Name<input name="name" maxlength="120" dir="auto" autocomplete="off"></label>
+        <div class="two">
+          <label><span>Price (<span id="cur"></span>)</span><input name="price" inputmode="decimal" autocomplete="off"></label>
+          <label>Category<input name="category" list="cats" maxlength="40" dir="auto" autocomplete="off" placeholder="Wallets"><datalist id="cats"></datalist></label>
+        </div>
+        <label>Description<textarea name="description" rows="6" maxlength="3000" dir="auto"></textarea></label>
+        <label class="flip"><input type="checkbox" role="switch" name="available"><span>In stock</span></label>
+        <label class="flip"><input type="checkbox" role="switch" name="featured"><span>Show in Featured pieces</span></label>
+      </div>
+    </div>
+    <footer>
+      <p class="problem" id="editor-problem" role="alert"></p>
+      <button type="button" class="btn quiet" data-do="cancel">Cancel</button>
+      <button class="btn" id="save"></button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- Confirm -->
+<dialog class="confirm" id="confirm" aria-labelledby="confirm-h">
+  <h2 id="confirm-h"></h2><p id="confirm-text"></p>
+  <div class="save"><button class="btn quiet" value="no" id="confirm-no"></button><button class="btn danger" id="confirm-yes"></button></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/studio.js"></script>
+</body>
+</html>

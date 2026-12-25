@@ -1,0 +1,71 @@
+/* Shared by the website and the dashboard: fonts, colours, buttons, loading mark. */
+@font-face{font-family:"Alike Angular";src:url(../assets/fonts/alike-angular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(../assets/fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  color-scheme:dark;
+  --black:#0f0b09;      /* page */
+  --char:#1a1411;       /* raised surfaces */
+  --hide:#2b1f18;       /* borders, frames */
+  --leather:#7c4728;    /* logo brown */
+  --caramel:#d39a66;    /* actions, prices */
+  --bronze:#a88662;     /* metallic lines, icons */
+  --cream:#f3e9db;      /* text */
+  --cream-dim:#bfae99;  /* secondary text */
+  --alert:#f0a08a;
+  --display:"Alike Angular","Palatino Linotype",Georgia,serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --gutter:clamp(18px,4vw,64px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--cream);font:400 1rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--caramel);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Buttons take the slanted silhouette of the top bar of the logo's Z. */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:.7em 1.9em;border:0;background:none;color:#1b100a;font-weight:600;text-decoration:none;text-align:center;transition:color .25s,transform .25s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(12px 0,calc(100% - 7px) 0,100% 100%,0 100%);background:linear-gradient(100deg,#e2b182,#c98c57 55%,#b57a48);background-size:180% 100%;transition:background-position .5s var(--ease),background-color .25s}
+.btn:hover::before{background-position:85% 0}
+.btn:active{transform:translateY(1px)}
+.btn.quiet{color:var(--cream)}
+.btn.quiet::before{background:var(--hide)}
+.btn.quiet:hover::before{background:#3d2c22}
+.btn.danger{color:#2a0d06}
+.btn.danger::before{background:#e58e75}
+.btn[disabled]{opacity:.55;pointer-events:none}
+
+/* A product photo frame. The debossed Z shows while loading and when a photo is missing. */
+.frame{position:relative;overflow:hidden;background:var(--hide)}
+.frame>.z{position:absolute;inset:0;margin:auto;width:26%;max-width:120px;fill:#1c130e;filter:drop-shadow(0 1px 0 #ffffff17)}
+.frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.frame>img.in{opacity:1}
+
+/* Loading: the six cuts of the Z are pressed in one after another. */
+.z.busy polygon{animation:press 1.5s infinite both}
+.z.busy polygon:nth-child(2){animation-delay:.09s}
+.z.busy polygon:nth-child(3){animation-delay:.18s}
+.z.busy polygon:nth-child(4){animation-delay:.36s}
+.z.busy polygon:nth-child(5){animation-delay:.27s}
+.z.busy polygon:nth-child(6){animation-delay:.45s}
+@keyframes press{0%,100%{fill:#3a2a20}35%,65%{fill:#120c09}}
+
+.toast{position:fixed;z-index:90;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));translate:-50% 20px;max-width:calc(100vw - 32px);width:max-content;padding:.8em 1.2em;background:var(--cream);color:#1b100a;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,translate .35s var(--ease)}
+.toast.on{opacity:1;translate:-50% 0}
+.toast.bad{background:var(--alert)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+.find>span:not(.sr){display:flex}
+.card h3,.card .cat,.row h3{text-align:left}   /* Arabic names line up with the photo too */
